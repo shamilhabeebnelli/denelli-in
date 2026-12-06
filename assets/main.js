@@ -1,6 +1,9 @@
 // denelli.in - reveal on scroll + footer year
 (function () {
   var els = document.querySelectorAll('.rv');
+  setTimeout(function () {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }, 2500);
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -11,9 +14,6 @@
   } else {
     els.forEach(function (el) { el.classList.add('in'); });
   }
-  setTimeout(function () {
-    els.forEach(function (el) { el.classList.add('in'); });
-  }, 2500);
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
