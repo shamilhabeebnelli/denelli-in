@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shamil Habeeb | Sales, Support &amp; Software</title>
 <meta name="description" content="Shamil Habeeb from Kondotty, Kerala. Home appliances sales expert, designer and software maker. Web apps, CLIs and Telegram bots, free and open source.">
+<script>
+try {
+  var t = null;
+  if (location.search.indexOf('theme=') > -1) {
+    t = location.search.split('theme=')[1].split('&')[0];
+  }
+  if (!t) { t = localStorage.getItem('dn-theme'); }
+  if (t) { document.documentElement.setAttribute('data-theme', t); }
+} catch (e) {}
+</script>
 <link rel="stylesheet" href="assets/style.css">
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
@@ -19,6 +29,11 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact"><span class="dot"></span>Contact</a></li>
     </ul>
+    <div class="themes" role="group" aria-label="Theme">
+      <button class="theme-btn" data-set-theme="light" type="button">Light</button>
+      <button class="theme-btn" data-set-theme="dark" type="button">Dark</button>
+      <button class="theme-btn" data-set-theme="neon" type="button">Neon</button>
+    </div>
   </div>
 </nav>
 
