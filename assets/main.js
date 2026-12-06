@@ -16,4 +16,20 @@
   }
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+  var btns = document.querySelectorAll('.theme-btn');
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('dn-theme', t); } catch (e) {}
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute('data-set-theme') === t) { btns[i].classList.add('active'); }
+      else { btns[i].classList.remove('active'); }
+    }
+  }
+  var cur = document.documentElement.getAttribute('data-theme') || 'light';
+  for (var i = 0; i < btns.length; i++) {
+    (function (b) {
+      b.addEventListener('click', function () { setTheme(b.getAttribute('data-set-theme')); });
+    })(btns[i]);
+  }
+  if (btns.length) setTheme(cur);
 })();
