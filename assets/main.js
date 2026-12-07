@@ -1,4 +1,3 @@
-// denelli.in - reveal on scroll + footer year
 (function () {
   var els = document.querySelectorAll('.rv');
   setTimeout(function () {
@@ -32,4 +31,54 @@
     })(btns[i]);
   }
   if (btns.length) setTheme(cur);
+
+  var RTL = { ar: true };
+  var langBtns = document.querySelectorAll('.lang-btn');
+  var nodes = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) {
+      var p = n.parentNode;
+      if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      if (p.closest('script,style,noscript,.langs')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  while (walker.nextNode()) {
+    var n = walker.currentNode;
+    nodes.push({ node: n, en: n.nodeValue, key: n.nodeValue.replace(/\s+/g, ' ').trim() });
+  }
+  var titleEn = document.title;
+  var descEl = document.querySelector('meta[name=description]');
+  var descEn = descEl ? descEl.getAttribute('content') : '';
+  function setLang(l) {
+    var pack = l === 'en' ? null : (window.DN_LANGS || {})[l];
+    if (l !== 'en' && !pack) l = 'en';
+    var dict = pack ? pack.s : null;
+    for (var i = 0; i < nodes.length; i++) {
+      var item = nodes[i];
+      var tr = dict && dict[item.key];
+      if (!tr) { item.node.nodeValue = item.en; continue; }
+      var keepsSpace = tr.charAt(0) === ' ' || tr.charAt(tr.length - 1) === ' ';
+      if (keepsSpace) { item.node.nodeValue = tr; continue; }
+      var lead = item.en.match(/^\s*/)[0];
+      var trail = item.en.match(/\s*$/)[0];
+      item.node.nodeValue = lead + tr + trail;
+    }
+    var t2 = dict && dict[titleEn.replace(/\s+/g, ' ').trim()];
+    document.title = t2 || titleEn;
+    if (descEl) { descEl.setAttribute('content', (dict && dict[descEn]) || descEn); }
+    document.documentElement.setAttribute('lang', l);
+    document.documentElement.setAttribute('dir', RTL[l] ? 'rtl' : 'ltr');
+    try { localStorage.setItem('dn-lang', l); } catch (e) {}
+    for (var j = 0; j < langBtns.length; j++) {
+      if (langBtns[j].getAttribute('data-set-lang') === l) { langBtns[j].classList.add('active'); }
+      else { langBtns[j].classList.remove('active'); }
+    }
+  }
+  for (var k = 0; k < langBtns.length; k++) {
+    (function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+    })(langBtns[k]);
+  }
+  setLang(document.documentElement.getAttribute('lang') || 'en');
 })();
