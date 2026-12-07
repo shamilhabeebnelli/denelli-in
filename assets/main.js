@@ -57,7 +57,7 @@
     for (var i = 0; i < nodes.length; i++) {
       var item = nodes[i];
       var tr = dict && dict[item.key];
-      if (!tr) { item.node.nodeValue = item.en; continue; }
+      if (tr === undefined) { item.node.nodeValue = item.en; continue; }
       var keepsSpace = tr.charAt(0) === ' ' || tr.charAt(tr.length - 1) === ' ';
       if (keepsSpace) { item.node.nodeValue = tr; continue; }
       var lead = item.en.match(/^\s*/)[0];
