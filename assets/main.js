@@ -56,7 +56,7 @@
     var dict = pack ? pack.s : null;
     for (var i = 0; i < nodes.length; i++) {
       var item = nodes[i];
-      var tr = dict && dict[item.key];
+      var tr = dict ? dict[item.key] : undefined;
       if (tr === undefined) { item.node.nodeValue = item.en; continue; }
       var keepsSpace = tr.charAt(0) === ' ' || tr.charAt(tr.length - 1) === ' ';
       if (keepsSpace) { item.node.nodeValue = tr; continue; }
