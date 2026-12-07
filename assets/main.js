@@ -50,10 +50,20 @@
   var titleEn = document.title;
   var descEl = document.querySelector('meta[name=description]');
   var descEn = descEl ? descEl.getAttribute('content') : '';
+  function loadAmiri() {
+    if (document.getElementById('amiri-css')) return;
+    var src = document.querySelector('script[src*="main.js"]').getAttribute('src');
+    var k = document.createElement('link');
+    k.rel = 'stylesheet';
+    k.id = 'amiri-css';
+    k.href = src.replace(/main\.js.*$/, 'amiri.css?v=2');
+    document.head.appendChild(k);
+  }
   function setLang(l) {
     var pack = l === 'en' ? null : (window.DN_LANGS || {})[l];
     if (l !== 'en' && !pack) l = 'en';
     var dict = pack ? pack.s : null;
+    if (l === 'ar') loadAmiri();
     for (var i = 0; i < nodes.length; i++) {
       var item = nodes[i];
       var tr = dict ? dict[item.key] : undefined;
