@@ -1,5 +1,3 @@
-/* Shamil Habeeb - denelli.in - "Ledger" theme
-   Editorial index: warm paper, ink type, vermilion accent. */
 :root{
   --paper:#f5f1ea; --paper-2:#efe9df; --ink:#191713; --ink-2:#55504a;
   --accent:#d9491f; --line:#d8d0c2; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -20,23 +18,21 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-/* grain */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* nav */
 nav{position:sticky;top:0;z-index:10;background:var(--paper);background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:4px;min-height:58px;padding-top:6px;padding-bottom:6px}
 .brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;white-space:nowrap}
 .brand em{color:var(--accent);font-style:normal}
+.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .themes{display:flex;gap:6px;align-items:center}
-.theme-btn{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);background:none;border:1px solid var(--line);padding:5px 10px;cursor:pointer}
-.theme-btn.active{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.theme-btn,.lang-btn{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);background:none;border:1px solid var(--line);padding:5px 10px;cursor:pointer}
+.theme-btn.active,.lang-btn.active{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 nav ul{display:flex;gap:26px;list-style:none}
 nav ul a{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 nav ul a:hover{color:var(--accent)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2e9e4f;margin-right:7px;animation:pulse 2.2s infinite}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2e9e4f;margin-inline-end:7px;animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-/* hero */
 .hero{padding:96px 0 64px;border-bottom:1px solid var(--line)}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:3rem;font-size:clamp(3rem,9vw,6.5rem);line-height:1.02;letter-spacing:-.02em;margin:18px 0 22px}
 .hero h1 em{font-style:italic;color:var(--accent)}
@@ -46,12 +42,10 @@ nav ul a:hover{color:var(--accent)}
 .btn:hover{background:var(--ink);color:var(--paper)}
 .btn.acc{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.acc:hover{background:var(--ink);border-color:var(--ink)}
-/* marquee */
 .marquee{overflow:hidden;border-bottom:1px solid var(--line);background:var(--ink);color:var(--paper);padding:13px 0}
 .marquee div{display:flex;gap:44px;white-space:nowrap;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;animation:scroll 26s linear infinite;width:max-content}
 .marquee span{color:var(--accent)}
 @keyframes scroll{to{transform:translateX(-50%)}}
-/* sections */
 section{padding:74px 0;border-bottom:1px solid var(--line)}
 .shead{display:flex;align-items:baseline;gap:18px;margin-bottom:40px}
 .shead .num{font-family:var(--mono);font-size:.75rem;color:var(--accent)}
@@ -59,7 +53,6 @@ section{padding:74px 0;border-bottom:1px solid var(--line)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:0}
 .stat{background:var(--paper);padding:26px 22px}
 .stat b{display:block;font-family:var(--serif);font-size:2.2rem;font-weight:400}
-/* rows */
 .rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:baseline;padding:22px 8px;border-bottom:1px solid var(--line);transition:background .18s}
 .row:hover{background:var(--paper-2)}
@@ -69,16 +62,29 @@ section{padding:74px 0;border-bottom:1px solid var(--line)}
 .row p{color:var(--ink-2);font-size:.95rem;margin-top:6px;max-width:640px}
 .row .go{font-family:var(--mono);font-size:.72rem;color:var(--accent);white-space:nowrap}
 a.row:hover .go{text-decoration:underline}
-/* skills */
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{border:1px solid var(--ink);padding:9px 18px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
 .chip:hover{background:var(--ink);color:var(--paper)}
-/* contact */
 .contact h2{font-family:var(--serif);font-weight:400;font-size:3rem;font-size:clamp(3rem,8vw,6rem);letter-spacing:-.02em;line-height:1.02}
 .contact h2 em{font-style:italic;color:var(--accent)}
 footer{padding:30px 0;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-/* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marquee div{animation:none}html{scroll-behavior:auto}}
 @media(max-width:640px){nav ul{gap:14px}.row{grid-template-columns:34px 1fr}.row .go{display:none}}
+
+.lang-btn{text-transform:none;letter-spacing:.04em;font-family:var(--sans);font-size:.74rem}
+[lang=ml] body,[lang=hi] body{line-height:1.8}
+[lang=ml] h1,[lang=ml] h2,[lang=ml] h3,[lang=hi] h1,[lang=hi] h2,[lang=hi] h3{line-height:1.3;letter-spacing:0}
+[lang=ar] body{line-height:1.8}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3{line-height:1.35}
+[lang=ml] *,[lang=ar] *,[lang=hi] *{letter-spacing:0!important}
+[lang=ml] em,[lang=ar] em,[lang=hi] em{font-style:normal!important}
+[lang=ml] .hero h1,[lang=hi] .hero h1,[lang=ml] .contact h2,[lang=hi] .contact h2{font-size:clamp(2.2rem,7vw,4.6rem)}
+[lang=ml] .mono,[lang=ar] .mono,[lang=hi] .mono,[lang=ml] .btn,[lang=ar] .btn,[lang=hi] .btn,[lang=ml] .chip,[lang=ar] .chip,[lang=hi] .chip,[lang=ml] nav ul a,[lang=ar] nav ul a,[lang=hi] nav ul a,[lang=ml] .theme-btn,[lang=ar] .theme-btn,[lang=hi] .theme-btn,[lang=ml] footer,[lang=ar] footer,[lang=hi] footer{text-transform:none}
+[lang=ml] .mono,[lang=ar] .mono,[lang=hi] .mono{font-size:.82rem}
+[lang=ar]{--serif:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,serif;--sans:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif}
+[dir=rtl] .marquee{direction:ltr}
+[dir=rtl] .row .go{text-align:left}
+[dir=rtl] .mono,[dir=rtl] .row .meta,[dir=rtl] .btn,[dir=rtl] .stat span{unicode-bidi:plaintext}
+@media(max-width:640px){.tools{gap:8px}}
