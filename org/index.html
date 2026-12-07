@@ -14,9 +14,18 @@ try {
   }
   if (!t) { t = localStorage.getItem('dn-theme'); }
   if (t) { document.documentElement.setAttribute('data-theme', t); }
+  var l = null;
+  if (location.search.indexOf('lang=') > -1) {
+    l = location.search.split('lang=')[1].split('&')[0];
+  }
+  if (!l) { l = localStorage.getItem('dn-lang'); }
+  if (l === 'ml' || l === 'ar' || l === 'hi') {
+    document.documentElement.setAttribute('lang', l);
+    document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+  }
 } catch (e) {}
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="stylesheet" href="../assets/style.css?v=3">
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -29,10 +38,18 @@ try {
       <li><a href="#libs">Libraries</a></li>
       <li><a href="#about">About</a></li>
     </ul>
+    <div class="tools">
     <div class="themes" role="group" aria-label="Theme">
       <button class="theme-btn" data-set-theme="light" type="button">Light</button>
       <button class="theme-btn" data-set-theme="dark" type="button">Dark</button>
       <button class="theme-btn" data-set-theme="neon" type="button">Neon</button>
+    </div>
+    <div class="themes langs" role="group" aria-label="Language">
+      <button class="lang-btn" data-set-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-set-lang="ml" type="button">മലയാളം</button>
+      <button class="lang-btn" data-set-lang="ar" type="button">العربية</button>
+      <button class="lang-btn" data-set-lang="hi" type="button">हिन्दी</button>
+    </div>
     </div>
   </div>
 </nav>
@@ -75,6 +92,9 @@ try {
   </div>
 </footer>
 
-<script src="../assets/main.js?v=2"></script>
+<script src="../assets/lang/ml.js?v=3"></script>
+<script src="../assets/lang/ar.js?v=3"></script>
+<script src="../assets/lang/hi.js?v=3"></script>
+<script src="../assets/main.js?v=3"></script>
 </body>
 </html>
