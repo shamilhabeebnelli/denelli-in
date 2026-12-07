@@ -22,10 +22,17 @@ try {
   if (l === 'ml' || l === 'ar' || l === 'hi') {
     document.documentElement.setAttribute('lang', l);
     document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    if (l === 'ar') {
+      var k = document.createElement('link');
+      k.rel = 'stylesheet';
+      k.id = 'amiri-css';
+      k.href = '../assets/amiri.css?v=2';
+      document.head.appendChild(k);
+    }
   }
 } catch (e) {}
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/style.css?v=5">
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -95,6 +102,6 @@ try {
 <script src="../assets/lang/ml.js?v=4"></script>
 <script src="../assets/lang/ar.js?v=3"></script>
 <script src="../assets/lang/hi.js?v=3"></script>
-<script src="../assets/main.js?v=5"></script>
+<script src="../assets/main.js?v=6"></script>
 </body>
 </html>
