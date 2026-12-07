@@ -1,7 +1,7 @@
 window.DN_LANGS=window.DN_LANGS||{};
 window.DN_LANGS.ml={
  "s": {
-  "About": "എന്നെക്കുറിച്ച്",
+  "About": "പരിചയം",
   "Work": "ജോലി",
   "Projects": "പ്രോജക്ടുകൾ",
   "Contact": "ബന്ധപ്പെടുക",
