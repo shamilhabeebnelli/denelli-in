@@ -110,7 +110,7 @@ window.DN_LANGS.ml={
   "Maintained by Shamil Habeeb, Kondotty, Kerala": "Shamil Habeeb പരിപാലിക്കുന്നു, കൊണ്ടോട്ടി, കേരളം",
   "Sales by day.": "പകൽ സെയിൽസ്.",
   "Software": "സോഫ്റ്റ്‌വെയർ",
-  "by night.": "രാത്രി.",
+  "by night.": "",
   "Let's": "നമുക്ക്",
   "talk.": "സംസാരിക്കാം.",
   "Telegram,": "ടെലിഗ്രാം,",
