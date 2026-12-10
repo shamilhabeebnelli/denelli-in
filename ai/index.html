@@ -124,6 +124,7 @@
       body: JSON.stringify(payload)
     }).then(function(r){ return r.json(); }).then(function(d){
       t.textContent = (d && d.reply) ? d.reply : "Couldn't get an answer.";
+      if (d && d.image) { var im = document.createElement("img"); im.src = d.image; im.alt = "generated image"; t.appendChild(im); }
     }).catch(function(){
       t.textContent = "Network issue. Try again.";
     }).then(function(){
