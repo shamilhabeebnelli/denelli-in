@@ -47,8 +47,7 @@
 </footer>
 <script>
 (function(){
-  var ENDPOINT = "https://nelli-ai-bot.netlify.app/.netlify/functions/chat";
-  var KEY = "0f944145ac4a202f86f1e0adb6590139";
+  var ENDPOINT = "https://nelli-ai-proxy.shamilhabeeb5.workers.dev";
   var log = document.getElementById("log");
   var box = document.getElementById("box");
   var btn = document.getElementById("send");
@@ -114,7 +113,7 @@
     busy = true; btn.disabled = true;
     var preview = pending ? pending.preview : null;
     add(text, "me", preview); save();
-    var payload = { key: KEY, message: text };
+    var payload = { message: text };
     if (pending) payload.image = { mime: pending.mime, data: pending.data };
     box.value = ""; box.style.height = "44px"; clearChip();
     var t = add("...", "ai");
