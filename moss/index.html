@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moss | A programming language that compiles itself</title>
+<meta name="description" content="moss is a programming language with its own lexer, parser, bytecode compiler, type checker, collector and stack machine, a second engine in Rust, and a compiler written in moss that compiles itself.">
+<link rel="canonical" href="https://denelli.in/moss/">
+<script>
+try {
+  var t = null;
+  if (location.search.indexOf('theme=') > -1) {
+    t = location.search.split('theme=')[1].split('&')[0];
+  }
+  if (!t) { t = localStorage.getItem('dn-theme'); }
+  if (t) { document.documentElement.setAttribute('data-theme', t); }
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="../assets/style.css?v=8">
+<style>
+.pre-block{margin-top:22px;border:1px solid var(--line);background:var(--paper-2);overflow:auto}
+.pre-block pre{margin:0;padding:20px 22px;font-family:var(--mono);font-size:.82rem;line-height:1.65;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.pre-block.out{background:transparent;border-style:dashed}
+.caption{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-top:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.lead{max-width:640px;font-size:1.12rem;color:var(--ink-2)}
+.note{max-width:640px;color:var(--ink-2);font-size:.95rem;margin-top:18px}
+.section-link{color:var(--accent);border-bottom:1px solid var(--accent)}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.pre-block pre{font-size:.74rem;padding:16px 14px}}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/">moss<em>.</em></a>
+    <ul>
+      <li><a href="/">Shamil Habeeb</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#program">A program</a></li>
+      <li><a href="#docs">Docs</a></li>
+    </ul>
+    <div class="tools">
+    <div class="themes" role="group" aria-label="Theme">
+      <button class="theme-btn" data-set-theme="light" type="button">Light</button>
+      <button class="theme-btn" data-set-theme="dark" type="button">Dark</button>
+      <button class="theme-btn" data-set-theme="neon" type="button">Neon</button>
+    </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="mono">A programming language by Shamil Habeeb &middot; MIT</span>
+    <h1>Compiles <em>itself.</em></h1>
+    <p>moss has its own lexer, parser, bytecode compiler, type checker, collector and stack machine. A second engine in Rust runs the same bytecode, and the compiler written in moss builds itself to a fixed point.</p>
+    <div class="cta">
+      <a class="btn acc" href="#install">Get started</a>
+      <a class="btn" href="https://github.com/shamilhabeebnelli/moss" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://shamilhabeebnelli.github.io/moss/playground/" target="_blank" rel="noopener">Playground</a>
+    </div>
+  </div>
+</header>
+
+<section id="what" class="wrap rv" style="padding:72px 24px 0">
+  <div class="shead"><span class="num">01</span><h2>What it is</h2></div>
+  <p class="lead">Source becomes instructions, the instructions run on a stack machine, and errors carry the line they came from. It is not a wrapper around another language and it does not walk the syntax tree.</p>
+  <div class="stats" style="margin-top:44px">
+    <div class="stat"><b>One language</b><span class="mono">Numbers, strings, lists, maps, closures</span></div>
+    <div class="stat"><b>Typed</b><span class="mono">A checker runs before the first instruction</span></div>
+    <div class="stat"><b>Two engines</b><span class="mono">JavaScript and Rust run the same bytecode</span></div>
+    <div class="stat"><b>Self-hosting</b><span class="mono">The compiler is written in moss</span></div>
+  </div>
+  <div class="rows" style="margin-top:44px">
+    <div class="row"><span class="idx">01</span><div><h3>Modules and a manifest</h3><div class="meta">import &middot; export &middot; moss.manifest.moss</div><p>Programs split across files, with exports, import graphs and a manifest that names dependencies; <span class="mono" style="letter-spacing:0;text-transform:none">moss get</span> fetches them.</p></div></div>
+    <div class="row"><span class="idx">02</span><div><h3>Errors as values</h3><div class="meta">result &middot; ok &middot; err &middot; ?</div><p>A function can return a result and the caller decides what to do with it. The <span class="mono" style="letter-spacing:0;text-transform:none">?</span> operator passes a failure up, or unwraps the value when it worked.</p></div></div>
+    <div class="row"><span class="idx">03</span><div><h3>A collector</h3><div class="meta">mark and sweep &middot; deterministic</div><p>Lists, maps, closures and scopes are tracked and freed; <span class="mono" style="letter-spacing:0;text-transform:none">heap_stats()</span> reports what is live.</p></div></div>
+    <div class="row"><span class="idx">04</span><div><h3>Things a program can reach</h3><div class="meta">http &middot; bytes &middot; files &middot; zlib &middot; server</div><p>An HTTP client, bytes with base64 and zlib, file reads and writes, and <span class="mono" style="letter-spacing:0;text-transform:none">moss --serve</span> to run a program as an HTTP server on a worker pool.</p></div></div>
+    <div class="row"><span class="idx">05</span><div><h3>Tooling</h3><div class="meta">fmt &middot; lint &middot; check &middot; test &middot; trace</div><p>A formatter, a linter, a checker that stops before running, a test runner for <span class="mono" style="letter-spacing:0;text-transform:none">test()</span> cases, and a tracer that shows one line per instruction.</p></div></div>
+  </div>
+</section>
+
+<section id="install" class="wrap rv" style="padding:72px 24px 0">
+  <div class="shead"><span class="num">02</span><h2>Install</h2></div>
+  <p class="lead">There is nothing to install and no dependencies to resolve. Clone the repository and run a file with Node 20 or newer.</p>
+  <div class="pre-block"><pre>git clone https://github.com/shamilhabeebnelli/moss
+cd moss
+node bin/moss.js examples/fizzbuzz.moss</pre></div>
+  <p class="note">The same repository builds the Rust engine with <span class="mono" style="letter-spacing:0;text-transform:none">cargo build --release --manifest-path rust/Cargo.toml</span>, and <span class="mono" style="letter-spacing:0;text-transform:none">moss-rs --bytecode program.json</span> runs the bytecode the JavaScript compiler writes. There is no package on npm, so the clone is the install.</p>
+  <p class="lead" style="margin-top:40px">Or run nothing at all: the playground compiles and runs moss in the browser, with no server in between.</p>
+  <div class="cta" style="margin-top:22px">
+    <a class="btn acc" href="https://shamilhabeebnelli.github.io/moss/playground/" target="_blank" rel="noopener">Open the playground</a>
+    <a class="btn" href="https://github.com/shamilhabeebnelli/moss/releases" target="_blank" rel="noopener">Releases</a>
+  </div>
+  <p class="note">Latest release: <a class="section-link" href="https://github.com/shamilhabeebnelli/moss/releases" target="_blank" rel="noopener">moss 1.1.0</a>, 17 December 2026.</p>
+</section>
+
+<section id="program" class="wrap rv" style="padding:72px 24px 0">
+  <div class="shead"><span class="num">03</span><h2>A program</h2></div>
+  <p class="lead">Functions, recursion, maps in insertion order and string building. This is the whole file, and the output under it is what both engines print.</p>
+  <div class="caption">hello.moss</div>
+  <div class="pre-block"><pre>fn fib(n) {
+  if (n &lt; 2) {
+    return n;
+  }
+  return fib(n - 1) + fib(n - 2);
+}
+
+let scores = {ada: 3, grace: 7};
+for (who in keys(scores)) {
+  print(who + ": " + scores[who]);
+}
+
+print("fib(10) = " + fib(10));</pre></div>
+  <div class="caption">node bin/moss.js hello.moss</div>
+  <div class="pre-block out"><pre>ada: 3
+grace: 7
+fib(10) = 55</pre></div>
+  <p class="note">Save it as <span class="mono" style="letter-spacing:0;text-transform:none">hello.moss</span> and run it with <span class="mono" style="letter-spacing:0;text-transform:none">node bin/moss.js hello.moss</span>. To run the same program on the Rust engine: <span class="mono" style="letter-spacing:0;text-transform:none">node bin/moss.js bytecode hello.moss &gt; hello.json</span>, then <span class="mono" style="letter-spacing:0;text-transform:none">./rust/target/release/moss-rs --bytecode hello.json</span>.</p>
+</section>
+
+<section id="docs" class="wrap rv" style="padding:72px 24px 0">
+  <div class="shead"><span class="num">04</span><h2>Docs and source</h2></div>
+  <div class="rows">
+    <a class="row" href="https://github.com/shamilhabeebnelli/moss/blob/main/README.md" target="_blank" rel="noopener"><span class="idx">01</span><div><h3>README</h3><div class="meta">The language in one page, then everything it has</div><p>Syntax, modules, types, results, the collector, the server, the two engines and the commands.</p></div><span class="go">Read &rarr;</span></a>
+    <a class="row" href="https://github.com/shamilhabeebnelli/moss/blob/main/GUIDE.md" target="_blank" rel="noopener"><span class="idx">02</span><div><h3>Guide</h3><div class="meta">From an empty file to a program that serves HTTP</div><p>The walk-through, in the order a person learns the language.</p></div><span class="go">Read &rarr;</span></a>
+    <a class="row" href="https://github.com/shamilhabeebnelli/moss/blob/main/SPEC.md" target="_blank" rel="noopener"><span class="idx">03</span><div><h3>Specification</h3><div class="meta">The grammar, the values, the rules</div><p>What is legal in moss, written down, including the parts a checker refuses and why.</p></div><span class="go">Read &rarr;</span></a>
+    <a class="row" href="https://github.com/shamilhabeebnelli/moss" target="_blank" rel="noopener"><span class="idx">04</span><div><h3>Source</h3><div class="meta">JavaScript reference &middot; Rust engine &middot; self-hosted compiler</div><p>The whole implementation, the tests, the benchmarks and the compiler that is written in moss itself.</p></div><span class="go">Open on GitHub &rarr;</span></a>
+  </div>
+</section>
+
+<section id="licence" class="wrap rv" style="padding:72px 24px 0">
+  <div class="shead"><span class="num">05</span><h2>Licence</h2></div>
+  <p class="lead">MIT, every file. Use it, change it, ship it, sell it; keep the copyright line and the permission notice with it. The compiler and the machine are as liftable as the rest.</p>
+</section>
+
+<footer style="margin-top:96px">
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%">
+    <span>&copy; <span id="year">2026</span> <a href="/">Shamil Habeeb</a></span>
+    <span><a href="https://github.com/shamilhabeebnelli/moss" target="_blank" rel="noopener">github.com/shamilhabeebnelli/moss</a></span>
+  </div>
+</footer>
+
+<script src="../assets/main.js?v=7"></script>
+</body>
+</html>
