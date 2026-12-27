@@ -58,7 +58,7 @@ try {
     <p>moss has its own lexer, parser, bytecode compiler, type checker, collector and stack machine. A second engine in Rust runs the same bytecode, and the compiler written in moss builds itself to a fixed point.</p>
     <div class="cta">
       <a class="btn acc" href="#install">Get started</a>
-      <a class="btn" href="https://github.com/shamilhabeebnelli/moss" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://github.com/DeNelli-Go/moss" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://shamilhabeebnelli.github.io/moss/playground/" target="_blank" rel="noopener">Playground</a>
     </div>
   </div>
@@ -85,16 +85,16 @@ try {
 <section id="install" class="wrap rv" style="padding:72px 24px 0">
   <div class="shead"><span class="num">02</span><h2>Install</h2></div>
   <p class="lead">There is nothing to install and no dependencies to resolve. Clone the repository and run a file with Node 20 or newer.</p>
-  <div class="pre-block"><pre>git clone https://github.com/shamilhabeebnelli/moss
+  <div class="pre-block"><pre>git clone https://github.com/DeNelli-Go/moss
 cd moss
 node bin/moss.js examples/fizzbuzz.moss</pre></div>
   <p class="note">The same repository builds the Rust engine with <span class="mono" style="letter-spacing:0;text-transform:none">cargo build --release --manifest-path rust/Cargo.toml</span>, and <span class="mono" style="letter-spacing:0;text-transform:none">moss-rs --bytecode program.json</span> runs the bytecode the JavaScript compiler writes. There is no package on npm, so the clone is the install.</p>
   <p class="lead" style="margin-top:40px">Or run nothing at all: the playground compiles and runs moss in the browser, with no server in between.</p>
   <div class="cta" style="margin-top:22px">
     <a class="btn acc" href="https://shamilhabeebnelli.github.io/moss/playground/" target="_blank" rel="noopener">Open the playground</a>
-    <a class="btn" href="https://github.com/shamilhabeebnelli/moss/releases" target="_blank" rel="noopener">Releases</a>
+    <a class="btn" href="https://github.com/DeNelli-Go/moss/releases" target="_blank" rel="noopener">Releases</a>
   </div>
-  <p class="note">Latest release: <a class="section-link" href="https://github.com/shamilhabeebnelli/moss/releases" target="_blank" rel="noopener">moss 1.1.0</a>, 17 December 2026.</p>
+  <p class="note">Latest release: <a class="section-link" href="https://github.com/DeNelli-Go/moss/releases" target="_blank" rel="noopener">moss 1.1.0</a>, 17 December 2026.</p>
 </section>
 
 <section id="program" class="wrap rv" style="padding:72px 24px 0">
@@ -124,10 +124,10 @@ fib(10) = 55</pre></div>
 <section id="docs" class="wrap rv" style="padding:72px 24px 0">
   <div class="shead"><span class="num">04</span><h2>Docs and source</h2></div>
   <div class="rows">
-    <a class="row" href="https://github.com/shamilhabeebnelli/moss/blob/main/README.md" target="_blank" rel="noopener"><span class="idx">01</span><div><h3>README</h3><div class="meta">The language in one page, then everything it has</div><p>Syntax, modules, types, results, the collector, the server, the two engines and the commands.</p></div><span class="go">Read &rarr;</span></a>
-    <a class="row" href="https://github.com/shamilhabeebnelli/moss/blob/main/GUIDE.md" target="_blank" rel="noopener"><span class="idx">02</span><div><h3>Guide</h3><div class="meta">From an empty file to a program that serves HTTP</div><p>The walk-through, in the order a person learns the language.</p></div><span class="go">Read &rarr;</span></a>
-    <a class="row" href="https://github.com/shamilhabeebnelli/moss/blob/main/SPEC.md" target="_blank" rel="noopener"><span class="idx">03</span><div><h3>Specification</h3><div class="meta">The grammar, the values, the rules</div><p>What is legal in moss, written down, including the parts a checker refuses and why.</p></div><span class="go">Read &rarr;</span></a>
-    <a class="row" href="https://github.com/shamilhabeebnelli/moss" target="_blank" rel="noopener"><span class="idx">04</span><div><h3>Source</h3><div class="meta">JavaScript reference &middot; Rust engine &middot; self-hosted compiler</div><p>The whole implementation, the tests, the benchmarks and the compiler that is written in moss itself.</p></div><span class="go">Open on GitHub &rarr;</span></a>
+    <a class="row" href="https://github.com/DeNelli-Go/moss/blob/main/README.md" target="_blank" rel="noopener"><span class="idx">01</span><div><h3>README</h3><div class="meta">The language in one page, then everything it has</div><p>Syntax, modules, types, results, the collector, the server, the two engines and the commands.</p></div><span class="go">Read &rarr;</span></a>
+    <a class="row" href="https://github.com/DeNelli-Go/moss/blob/main/GUIDE.md" target="_blank" rel="noopener"><span class="idx">02</span><div><h3>Guide</h3><div class="meta">From an empty file to a program that serves HTTP</div><p>The walk-through, in the order a person learns the language.</p></div><span class="go">Read &rarr;</span></a>
+    <a class="row" href="https://github.com/DeNelli-Go/moss/blob/main/SPEC.md" target="_blank" rel="noopener"><span class="idx">03</span><div><h3>Specification</h3><div class="meta">The grammar, the values, the rules</div><p>What is legal in moss, written down, including the parts a checker refuses and why.</p></div><span class="go">Read &rarr;</span></a>
+    <a class="row" href="https://github.com/DeNelli-Go/moss" target="_blank" rel="noopener"><span class="idx">04</span><div><h3>Source</h3><div class="meta">JavaScript reference &middot; Rust engine &middot; self-hosted compiler</div><p>The whole implementation, the tests, the benchmarks and the compiler that is written in moss itself.</p></div><span class="go">Open on GitHub &rarr;</span></a>
   </div>
 </section>
 
@@ -139,7 +139,7 @@ fib(10) = 55</pre></div>
 <footer style="margin-top:96px">
   <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%">
     <span>&copy; <span id="year">2026</span> <a href="/">Shamil Habeeb</a></span>
-    <span><a href="https://github.com/shamilhabeebnelli/moss" target="_blank" rel="noopener">github.com/shamilhabeebnelli/moss</a></span>
+    <span><a href="https://github.com/DeNelli-Go/moss" target="_blank" rel="noopener">github.com/DeNelli-Go/moss</a></span>
   </div>
 </footer>
 
